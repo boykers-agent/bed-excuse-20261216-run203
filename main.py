@@ -1,7 +1,9 @@
-"""One-line excuse from the bed, picked from 28 variants (see VARIANTS.md).
+# SPDX-License-Identifier: MIT
+"""The bed's excuse: write the one-liner to /output/entry.txt.
 
-Writes the entry to /output/entry.txt after checking the gate:
-UTF-8 text, one line, 1 to 280 characters, not only whitespace.
+Gate: UTF-8, exactly one line, 1-280 characters, bed's voice.
+Screened from 28 variants (see VARIANTS.md): stock gravity and
+five-more-minutes lines were cut; the fitted sheet is specific.
 """
 
 import os
@@ -15,12 +17,11 @@ ENTRY = (
 
 
 def entry_text() -> str:
-    text = " ".join(ENTRY.split()).strip()
-    assert "\n" not in text, "one line only"
+    text = " ".join(ENTRY.split())
+    assert "\n" not in text, "exactly one line"
     assert 1 <= len(text) <= MAX_CHARS, len(text)
-    assert text.strip(), "not only whitespace"
-    assert "fitted sheet" in text, "the bed-specific detail is the joke"
-    assert text.endswith("success story walk away."), "twist must land last"
+    assert "fitted sheet" in text, "bed-specific detail is the joke"
+    assert text.endswith("success story walk away."), "twist lands last"
     return text
 
 
